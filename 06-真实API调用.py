@@ -39,14 +39,9 @@ graph = StateGraph(AgentState)
 
 from langchain_openai import ChatOpenAI
 
-api_key = "sk-464b05ba1a6c4b98b3b88c059d7b24c9"
 
-llm = ChatOpenAI(
-    model="deepseek-v4-pro",
-    api_key=api_key,
-    base_url="https://api.deepseek.com",
-    temperature=0.3,
-)
+from config import get_llm, DEEPSEEK_API_KEY
+llm = get_llm()
 
 # ================================================================
 # ★ 核心变化：工具从"读 dict"变成"调 API / 读文件"
@@ -166,7 +161,7 @@ def translate_text(text: str, target_lang: str = "中文") -> str:
     """
     url = "https://api.deepseek.com/chat/completions"
     headers = {
-        "Authorization": f"Bearer {api_key}",
+        "Authorization": f"Bearer {DEEPSEEK_API_KEY}",
         "Content-Type": "application/json",
     }
     body = {

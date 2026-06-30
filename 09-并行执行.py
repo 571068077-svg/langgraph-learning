@@ -32,13 +32,8 @@ graph = StateGraph(AgentState)
 
 from langchain_openai import ChatOpenAI
 
-api_key = "sk-464b05ba1a6c4b98b3b88c059d7b24c9"
-llm = ChatOpenAI(
-    model="deepseek-v4-pro",
-    api_key=api_key,
-    base_url="https://api.deepseek.com",
-    temperature=0.3,
-)
+from config import get_llm
+llm = get_llm()
 
 
 # ================================================================
